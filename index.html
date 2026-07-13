@@ -163,73 +163,19 @@
                     </div>
                 </section>
                 
-                <!-- 4. REWARD DETAIL SCREEN -->
+                <!-- 4. REWARD DETAIL SCREEN (Dynamically populated in app.js) -->
                 <section id="screen-reward-detail" class="app-screen">
                     <div class="reward-detail-hero">
                         <img src="" alt="Reward Image">
                     </div>
-                    
                     <div class="reward-detail-content">
-                        <h2 class="reward-detail-title">Brioche Topfentascherl</h2>
-                        
-                        <button class="btn-brown-action" id="reward-detail-redeem-btn">
-                            <i class="fas fa-shopping-basket"></i> Einlösen
-                        </button>
-                        
-                        <div style="margin-top:10px;">
-                            <div class="reward-detail-section-title">Voraussetzungen</div>
-                            <div class="prereq-list">
-                                <div class="prereq-item">
-                                    <div class="left">
-                                        <i class="fas fa-check-circle check-icon"></i>
-                                        <span>Login/Registrierung</span>
-                                    </div>
-                                    <i class="fas fa-check" style="color:var(--brand-sage);"></i>
-                                </div>
-                                <div class="prereq-item">
-                                    <div class="left">
-                                        <i class="fas fa-check-circle check-icon" id="prereq-points-icon"></i>
-                                        <span id="prereq-points-text">Voraussetzungen zum Einlösen erfüllt</span>
-                                    </div>
-                                    <i class="fas fa-check" style="color:var(--brand-sage);"></i>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div style="margin-top:10px;">
-                            <div class="reward-detail-section-title">Beschreibung</div>
-                            <p class="reward-detail-desc">Ein süßes Briochetascherl gefüllt mit cremigem Topfen.</p>
-                        </div>
+                        <!-- Filled dynamically to prevent UI conflicts -->
                     </div>
                 </section>
                 
-                <!-- 5. REWARD CONFIRM SCREEN -->
+                <!-- 5. REWARD CONFIRM SCREEN (Dynamically populated in app.js) -->
                 <section id="screen-reward-confirm" class="app-screen">
-                    <h2>Einlösen</h2>
-                    
-                    <div class="confirm-item-box">
-                        <img src="" alt="Reward Thumbnail">
-                        <div class="confirm-item-info">
-                            <h4 id="confirm-reward-name">Brioche Topfentascherl</h4>
-                            <span class="pts">Punkte: 70</span>
-                            <span class="pts-rem">Verbleibende Punkte: 90</span>
-                        </div>
-                    </div>
-                    
-                    <!-- Qty adjuster row -->
-                    <div class="qty-selector-row">
-                        <i class="fas fa-minus" onclick="adjustConfirmQty(-1)"></i>
-                        <span id="confirm-qty">1</span>
-                        <i class="fas fa-plus" onclick="adjustConfirmQty(1)"></i>
-                    </div>
-                    
-                    <p class="confirm-warning-text">
-                        Nach dem Klick auf „Einlösen“ erscheint der Gutschein für 5 Minuten, welcher dann unseren Mitarbeiter*innen vorzuzeigen ist.
-                    </p>
-                    
-                    <button class="btn-brown-action" id="reward-confirm-submit-btn">
-                        <i class="fas fa-shopping-basket"></i> Einlösen
-                    </button>
+                    <!-- Filled dynamically to match custom layout styling -->
                 </section>
                 
                 <!-- 6. CAMERA SCANNER SCREEN -->
@@ -332,7 +278,7 @@
                         <h2 style="font-size:20px; font-weight:700; margin-bottom:4px; color:var(--brand-brown);">Punkteverlauf</h2>
                         <p style="font-size:13px; color:var(--text-muted); margin:0;">Deine letzten Aktivitäten im Treueclub</p>
                     </div>
-                    <div class="history-list" id="history-list" style="padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+                    <div class="history-list" id="history-list">
                         <!-- Loaded dynamically from app.js -->
                     </div>
                 </section>

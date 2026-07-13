@@ -11,28 +11,18 @@ const state = {
     activeRewardQty: 1,
     activeCouponTimer: null,
     navigationHistory: [],
-pointsHistory: [
-        { date: "12.07.2026", label: "Einkauf Filiale Lendplatz", points: 15, isDeduction: false },
-        { date: "10.07.2026", label: "Einkauf Filiale Hauptplatz", points: 28, isDeduction: false },
-        { date: "07.07.2026", label: "Prämie eingelöst: Brioche Topfentascherl", points: 70, isDeduction: true },
-        { date: "05.07.2026", label: "Einkauf Filiale Jakominiplatz", points: 42, isDeduction: false },
-        { date: "01.07.2026", label: "Freund*innen eingeladen (Bonus)", points: 10, isDeduction: false },
-        { date: "28.06.2026", label: "Großeinkauf (Sonntagsbrötchen)", points: 45, isDeduction: false },
-        { date: "22.06.2026", label: "Einkauf Filiale Geidorfplatz", points: 19, isDeduction: false },
-        { date: "18.06.2026", label: "Einkauf Filiale Lendplatz", points: 23, isDeduction: false },
-        { date: "14.06.2026", label: "Prämie eingelöst: Käsestangerl", points: 50, isDeduction: true },
-        { date: "11.06.2026", label: "Einkauf Filiale Hauptplatz", points: 34, isDeduction: false },
-        { date: "04.06.2026", label: "Kassenbon gescannt", points: 12, isDeduction: false },
-        { date: "30.05.2026", label: "Einkauf Filiale Jakominiplatz", points: 55, isDeduction: false },
-        { date: "25.05.2026", label: "Prämie eingelöst: Heißgetränk Normal", points: 70, isDeduction: true },
-        { date: "22.05.2026", label: "Einkauf Filiale Geidorfplatz", points: 31, isDeduction: false },
-        { date: "19.05.2026", label: "Kassenbon gescannt", points: 17, isDeduction: false },
-        { date: "15.05.2026", label: "App-Bewertung abgegeben (Bonus)", points: 10, isDeduction: false },
-        { date: "12.05.2026", label: "Großeinkauf (Wochenend-Vorbestellung)", points: 68, isDeduction: false },
-        { date: "08.05.2026", label: "Einkauf Filiale Lendplatz", points: 24, isDeduction: false },
-        { date: "05.05.2026", label: "Prämie eingelöst: Semmel", points: 25, isDeduction: true },
-        { date: "03.05.2026", label: "Erster Einkauf nach Registrierung", points: 19, isDeduction: false },
-        { date: "01.05.2026", label: "Registrierungs-Bonus", points: 10, isDeduction: false }
+    // Exakte Historie laut bereitgestelltem Screenshot
+    pointsHistory: [
+        { date: "13.07.2026 10:12", label: "Prämie eingelöst: -10 % auf ein Bio Steirerwandl", points: 0, showPoints: false, isDeduction: true },
+        { date: "13.07.2026 09:56", label: "Prämie eingelöst: Brioche Topfentascherl", points: 70, showPoints: true, isDeduction: true },
+        { date: "12.07.2026 10:35", label: "Beleg gescannt", points: 9, showPoints: true, isDeduction: false },
+        { date: "12.07.2026 10:35", label: "Rezension abgegeben", points: 10, showPoints: true, isDeduction: false },
+        { date: "12.07.2026 10:35", label: "Beleg gescannt", points: 9, showPoints: true, isDeduction: false },
+        { date: "12.07.2026 10:32", label: "Prämie eingelöst: Frühstück Morgenstund oder Guten Morgen", points: 250, showPoints: true, isDeduction: true },
+        { date: "10.07.2026 07:10", label: "Prämie eingelöst: Brioche Topfentascherl", points: 70, showPoints: true, isDeduction: true },
+        { date: "03.07.2026 06:16", label: "Prämie eingelöst: Brioche Topfentascherl", points: 70, showPoints: true, isDeduction: true },
+        { date: "26.05.2026 16:57", label: "Rezension abgegeben", points: 10, showPoints: true, isDeduction: false },
+        { date: "26.05.2026 16:57", label: "Beleg gescannt", points: 6, showPoints: true, isDeduction: false }
     ]
 };
 
@@ -361,7 +351,7 @@ function renderRewardsFeed() {
     });
 }
 
-// Open Reward Detail Screen
+// Open Reward Detail Screen (Redesigned matching image_2.png)
 function openRewardDetails(rewardId, event) {
     if (event) event.stopPropagation();
     
@@ -374,39 +364,77 @@ function openRewardDetails(rewardId, event) {
     if (!detailScreen) return;
     
     detailScreen.querySelector(".reward-detail-hero img").src = reward.banner || reward.image;
-    detailScreen.querySelector(".reward-detail-title").textContent = reward.name;
-    detailScreen.querySelector(".reward-detail-desc").textContent = reward.desc;
     
     const hasPoints = state.user.points >= reward.points;
-    const pointsIcon = detailScreen.querySelector("#prereq-points-icon");
-    const pointsText = detailScreen.querySelector("#prereq-points-text");
+    const contentContainer = detailScreen.querySelector(".reward-detail-content");
     
-    if (hasPoints) {
-        if (pointsIcon) pointsIcon.className = "fas fa-check-circle check-icon";
-        if (pointsText) pointsText.textContent = "Voraussetzungen zum Einlösen erfüllt";
-    } else {
-        if (pointsIcon) {
-            pointsIcon.className = "far fa-times-circle check-icon";
-            pointsIcon.style.color = "#C0392B";
+    if (contentContainer) {
+        contentContainer.style.padding = "20px 24px";
+        contentContainer.style.textAlign = "left";
+        
+        contentContainer.innerHTML = `
+            <h2 class="reward-detail-title" style="text-align: center; font-size: 16px; font-weight: 700; color: #2c1d11; margin: 10px 0 20px 0;">
+                ${reward.name}
+            </h2>
+            
+            <button id="reward-detail-redeem-btn" style="width: 100%; background: #2c1d11; color: white; border: none; padding: 14px 0; font-size: 15px; font-weight: 600; border-radius: 0px; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; outline: none; margin-bottom: 30px;">
+                <i class="fas fa-shopping-basket" style="font-size: 16px;"></i>
+                <span>Einlösen</span>
+            </button>
+            
+            <div style="font-size: 12px; font-weight: 700; color: #2c1d11; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px;">
+                Voraussetzungen
+            </div>
+            
+            <div class="prereq-list" style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 30px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 14px; color: #2c1d11;">
+                        <i class="far fa-user" style="font-size: 20px; width: 24px; text-align: center;"></i>
+                        <span style="font-size: 14px; font-weight: 500;">Login/Registrierung</span>
+                    </div>
+                    <i class="fas fa-check-circle" style="color: #2c1d11; font-size: 20px;"></i>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 14px; color: #2c1d11;">
+                        <i class="fas fa-coins" style="font-size: 18px; width: 24px; text-align: center;"></i>
+                        <span style="font-size: 14px; font-weight: 500;" id="prereq-points-text">
+                            ${hasPoints ? "Voraussetzungen zum Einlösen erfüllt" : `Noch ${reward.points - state.user.points} Punkte benötigt`}
+                        </span>
+                    </div>
+                    <i class="${hasPoints ? 'fas fa-check-circle' : 'far fa-times-circle'}" id="prereq-points-icon" style="color: #2c1d11; font-size: 20px;"></i>
+                </div>
+            </div>
+            
+            <div style="font-size: 12px; font-weight: 700; color: #2c1d11; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">
+                Beschreibung
+            </div>
+            <p class="reward-detail-desc" style="font-size: 14px; color: #2c1d11; line-height: 1.4; margin: 0; font-weight: 400;">
+                ${reward.desc}
+            </p>
+        `;
+        
+        if (!hasPoints) {
+            const icon = contentContainer.querySelector("#prereq-points-icon");
+            if (icon) icon.style.color = "#C0392B";
         }
-        if (pointsText) pointsText.textContent = `Noch ${reward.points - state.user.points} Punkte benötigt`;
-    }
 
-    const redeemBtn = detailScreen.querySelector("#reward-detail-redeem-btn");
-    if (redeemBtn) {
-        redeemBtn.onclick = () => {
-            if (!hasPoints) {
-                showToast(`Nicht genügend Punkte!`);
-            } else {
-                openRewardConfirmation();
-            }
-        };
+        const redeemBtn = contentContainer.querySelector("#reward-detail-redeem-btn");
+        if (redeemBtn) {
+            redeemBtn.onclick = () => {
+                if (!hasPoints) {
+                    showToast(`Nicht genügend Punkte!`);
+                } else {
+                    openRewardConfirmation();
+                }
+            };
+        }
     }
     
     showScreen("screen-reward-detail");
 }
 
-// Open Reward Confirmation screen
+// Open Reward Confirmation screen (Redesigned matching image_3.png)
 function openRewardConfirmation() {
     const reward = state.activeReward;
     if (!reward) return;
@@ -416,9 +444,35 @@ function openRewardConfirmation() {
     const confirmScreen = document.getElementById("screen-reward-confirm");
     if (!confirmScreen) return;
     
-    confirmScreen.querySelector(".confirm-item-box img").src = reward.image;
-    confirmScreen.querySelector(".confirm-item-box h4").textContent = reward.name;
-    confirmScreen.querySelector(".confirm-item-box .pts").textContent = `Punkte: ${reward.points}`;
+    confirmScreen.innerHTML = `
+        <h2 style="font-size: 22px; font-weight: 700; color: #2c1d11; margin: 10px 0 24px 0; text-align: left; padding: 0 24px;">Einlösen</h2>
+        
+        <div style="padding: 0 24px;">
+            <div class="confirm-item-box" style="display: flex; gap: 16px; align-items: flex-start; margin-bottom: 30px;">
+                <img src="${reward.image}" alt="${reward.name}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 4px;">
+                <div class="confirm-item-info" style="display: flex; flex-direction: column; text-align: left; gap: 4px;">
+                    <h4 id="confirm-reward-name" style="margin: 0; font-size: 16px; font-weight: 700; color: #2c1d11;">${reward.name}</h4>
+                    <span class="pts" style="font-size: 14px; color: #2c1d11;">Punkte: ${reward.points}</span>
+                    <span class="pts-rem" style="font-size: 14px; color: #2c1d11;">Verbleibende Punkte: ${state.user.points - reward.points}</span>
+                </div>
+            </div>
+            
+            <div class="qty-selector-row" style="display: flex; align-items: center; justify-content: center; gap: 30px; margin-bottom: 30px; font-size: 20px; color: #2c1d11;">
+                <i class="fas fa-minus" onclick="adjustConfirmQty(-1)" style="cursor: pointer; font-size: 16px;"></i>
+                <span id="confirm-qty" style="font-weight: 500; min-width: 20px; text-align: center;">1</span>
+                <i class="fas fa-plus" onclick="adjustConfirmQty(1)" style="cursor: pointer; font-size: 16px;"></i>
+            </div>
+            
+            <p class="confirm-warning-text" style="font-size: 14px; color: #2c1d11; line-height: 1.45; text-align: left; margin: 0 0 24px 0; font-weight: 400;">
+                Nach dem Klick auf „Einlösen“ erscheint der Gutschein für 5 Minuten, welcher dann unseren Mitarbeiter*innen vorzuzeigen ist.
+            </p>
+            
+            <button id="reward-confirm-submit-btn" style="width: 100%; background: #2c1d11; color: white; border: none; padding: 14px 0; font-size: 15px; font-weight: 600; border-radius: 0px; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; outline: none;">
+                <i class="fas fa-shopping-basket" style="font-size: 16px;"></i>
+                <span>Einlösen</span>
+            </button>
+        </div>
+    `;
     
     updateConfirmConfirmationDetails();
     showScreen("screen-reward-confirm");
@@ -429,12 +483,14 @@ function updateConfirmConfirmationDetails() {
     if (!confirmScreen) return;
     const reward = state.activeReward;
     
-    confirmScreen.querySelector("#confirm-qty").textContent = state.activeRewardQty;
+    const qtyEl = confirmScreen.querySelector("#confirm-qty");
+    if (qtyEl) qtyEl.textContent = state.activeRewardQty;
     
     const pointsCost = reward.points * state.activeRewardQty;
     const remaining = state.user.points - pointsCost;
     
-    confirmScreen.querySelector(".pts-rem").textContent = `Verbleibende Punkte: ${remaining}`;
+    const remEl = confirmScreen.querySelector(".pts-rem");
+    if (remEl) remEl.textContent = `Verbleibende Punkte: ${remaining}`;
     
     const redeemBtn = confirmScreen.querySelector("#reward-confirm-submit-btn");
     if (redeemBtn) {
@@ -442,25 +498,29 @@ function updateConfirmConfirmationDetails() {
             if (state.user.points < pointsCost) {
                 showToast("Zu wenig Punkte für diese Menge!");
             } else {
-                // Punkte abziehen
                 state.user.points -= pointsCost;
                 
-                // Verlauf dynamisch befüllen
+                // Punkteverlauf bebefüllen
                 const now = new Date();
                 const dateStr = String(now.getDate()).padStart(2, '0') + "." + 
                                 String(now.getMonth() + 1).padStart(2, '0') + "." + 
                                 now.getFullYear();
+                const timeStr = String(now.getHours()).padStart(2, '0') + ":" + 
+                                String(now.getMinutes()).padStart(2, '0');
 
                 state.pointsHistory.unshift({
-                    date: dateStr,
+                    date: `${dateStr} ${timeStr}`,
                     label: `Prämie eingelöst: ${state.activeReward.name}`,
                     points: pointsCost,
+                    showPoints: pointsCost > 0,
                     isDeduction: true
                 });
 
                 updateUI();
                 renderRewardsFeed(); 
-                triggerActiveCouponModal();
+                
+                // FEHLER BEHOBEN: Springt jetzt DIREKT zum Timer, ohne vorher abzufragen!
+                triggerActiveCouponModal(); 
             }
         };
     }
@@ -544,7 +604,7 @@ function closeActiveCoupon() {
     showToast("Gutschein erfolgreich entwertet!");
 }
 
-// Custom iOS Popup mit Kachel-Buttons wie in Screenshot
+// Custom iOS Popup (Fixed double alert flow issue)
 function showEntwertenAlert() {
     if (document.getElementById("ios-custom-alert")) return;
 
@@ -577,11 +637,18 @@ function showEntwertenAlert() {
 
     document.getElementById("ios-alert-btn-yes").addEventListener("click", () => {
         document.getElementById("ios-custom-alert").remove();
-        closeActiveCoupon();
+        
+        // Correct navigation flow depending on current active view context
+        const timerModal = document.getElementById("coupon-timer-modal");
+        if (timerModal && timerModal.classList.contains("open")) {
+            closeActiveCoupon();
+        } else {
+            triggerActiveCouponModal();
+        }
     });
 }
 
-// Open and Render History Screen
+// Open and Render History Screen (Matching image.png plain list design)
 function openHistoryScreen() {
     renderHistoryList();
     showScreen("screen-history");
@@ -592,30 +659,30 @@ function renderHistoryList() {
     if (!container) return;
     
     container.innerHTML = "";
+    container.style.padding = "12px 20px";
     
     state.pointsHistory.forEach(item => {
         const row = document.createElement("div");
-        row.style.background = "white";
-        row.style.border = "1px solid var(--border-color, #eee)";
-        row.style.borderRadius = "14px";
-        row.style.padding = "14px 16px";
         row.style.display = "flex";
         row.style.justifyContent = "space-between";
-        row.style.alignItems = "center";
-        row.style.boxShadow = "0 2px 6px rgba(0,0,0,0.02)";
+        row.style.alignItems = "flex-start";
+        row.style.padding = "14px 0";
+        row.style.borderBottom = "1px solid rgba(0, 0, 0, 0.06)";
         
-        const prefix = item.isDeduction ? "-" : "+";
-        const color = item.isDeduction ? "#C0392B" : "var(--brand-sage, #27ae60)";
-        const fontWeight = item.isDeduction ? "600" : "700";
+        let pointsSubtextHTML = "";
+        if (item.showPoints) {
+            const prefix = item.isDeduction ? "- " : "+ ";
+            pointsSubtextHTML = `<span style="font-size: 13px; color: #6e6e73; margin-top: 4px; display: inline-block;">${prefix}${item.points} Punkte</span>`;
+        }
 
         row.innerHTML = `
-            <div style="display: flex; flex-direction: column; gap: 2px;">
-                <span style="font-weight: 600; font-size: 14px; color: var(--brand-brown, #2c1d11);">${item.label}</span>
-                <span style="font-size: 11px; color: var(--text-muted, #888);">${item.date}</span>
+            <div style="display: flex; flex-direction: column; max-width: 70%; text-align: left;">
+                <span style="font-weight: 700; font-size: 15px; color: #2c1d11; line-height: 1.3;">${item.label}</span>
+                ${pointsSubtextHTML}
             </div>
-            <span style="font-size: 15px; font-weight: ${fontWeight}; color: ${color};">
-                ${prefix}${item.points} Pkt.
-            </span>
+            <div style="font-size: 13px; color: #6e6e73; white-space: nowrap; padding-top: 2px;">
+                ${item.date}
+            </div>
         `;
         container.appendChild(row);
     });
@@ -638,12 +705,13 @@ function simulateScan() {
         
         state.user.points += 15;
         
-        // Gescannten Beleg in Historie werfen
         const now = new Date();
         const dateStr = String(now.getDate()).padStart(2, '0') + "." + 
                         String(now.getMonth() + 1).padStart(2, '0') + "." + 
                         now.getFullYear();
-        state.pointsHistory.unshift({ date: dateStr, label: "Kassenbon gescannt", points: 15, isDeduction: false });
+        const timeStr = String(now.getHours()).padStart(2, '0') + ":" + 
+                        String(now.getMinutes()).padStart(2, '0');
+        state.pointsHistory.unshift({ date: `${dateStr} ${timeStr}`, label: "Beleg gescannt", points: 15, showPoints: true, isDeduction: false });
 
         updateUI();
         renderRewardsFeed();
@@ -742,6 +810,7 @@ function updateCartQty(productId, delta) {
     renderCartModal();
 }
 
+// Show/Hide Cart Logic
 function showCart() {
     if (state.cart.length === 0) return;
     renderCartModal();
@@ -751,6 +820,7 @@ function showCart() {
     if (cartModal) cartModal.style.display = "flex";
 }
 
+// Fixed function pathing
 function closeCart() {
     const backdrop = document.getElementById("modal-backdrop");
     const cartModal = document.getElementById("cart-modal");
