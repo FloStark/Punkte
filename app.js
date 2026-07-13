@@ -10,7 +10,30 @@ const state = {
     activeReward: null,
     activeRewardQty: 1,
     activeCouponTimer: null,
-    navigationHistory: []
+    navigationHistory: [],
+pointsHistory: [
+        { date: "12.07.2026", label: "Einkauf Filiale Lendplatz", points: 15, isDeduction: false },
+        { date: "10.07.2026", label: "Einkauf Filiale Hauptplatz", points: 28, isDeduction: false },
+        { date: "07.07.2026", label: "Prämie eingelöst: Brioche Topfentascherl", points: 70, isDeduction: true },
+        { date: "05.07.2026", label: "Einkauf Filiale Jakominiplatz", points: 42, isDeduction: false },
+        { date: "01.07.2026", label: "Freund*innen eingeladen (Bonus)", points: 10, isDeduction: false },
+        { date: "28.06.2026", label: "Großeinkauf (Sonntagsbrötchen)", points: 45, isDeduction: false },
+        { date: "22.06.2026", label: "Einkauf Filiale Geidorfplatz", points: 19, isDeduction: false },
+        { date: "18.06.2026", label: "Einkauf Filiale Lendplatz", points: 23, isDeduction: false },
+        { date: "14.06.2026", label: "Prämie eingelöst: Käsestangerl", points: 50, isDeduction: true },
+        { date: "11.06.2026", label: "Einkauf Filiale Hauptplatz", points: 34, isDeduction: false },
+        { date: "04.06.2026", label: "Kassenbon gescannt", points: 12, isDeduction: false },
+        { date: "30.05.2026", label: "Einkauf Filiale Jakominiplatz", points: 55, isDeduction: false },
+        { date: "25.05.2026", label: "Prämie eingelöst: Heißgetränk Normal", points: 70, isDeduction: true },
+        { date: "22.05.2026", label: "Einkauf Filiale Geidorfplatz", points: 31, isDeduction: false },
+        { date: "19.05.2026", label: "Kassenbon gescannt", points: 17, isDeduction: false },
+        { date: "15.05.2026", label: "App-Bewertung abgegeben (Bonus)", points: 10, isDeduction: false },
+        { date: "12.05.2026", label: "Großeinkauf (Wochenend-Vorbestellung)", points: 68, isDeduction: false },
+        { date: "08.05.2026", label: "Einkauf Filiale Lendplatz", points: 24, isDeduction: false },
+        { date: "05.05.2026", label: "Prämie eingelöst: Semmel", points: 25, isDeduction: true },
+        { date: "03.05.2026", label: "Erster Einkauf nach Registrierung", points: 19, isDeduction: false },
+        { date: "01.05.2026", label: "Registrierungs-Bonus", points: 10, isDeduction: false }
+    ]
 };
 
 // 19 original rewards from the screenshots
@@ -37,7 +60,7 @@ const rewardsData = [
         points: 40, 
         image: "assets/reward_3.png",
         banner: "assets/reward_banner_3.png",
-        desc: "Leckerer Bagel nach Sorger Art."
+        desc: "Frischer Bagel nach Sorger-Art."
     },
     { 
         id: 4, 
@@ -77,7 +100,7 @@ const rewardsData = [
         points: 50, 
         image: "assets/reward_8.png",
         banner: "assets/reward_banner_8.png",
-        desc: "Süßer kleiner Striezel."
+        desc: "Traditioneller kleiner Striezel."
     },
     { 
         id: 9, 
@@ -157,7 +180,7 @@ const rewardsData = [
         points: 1000, 
         image: "assets/reward_18.png",
         banner: "assets/reward_banner_18.png",
-        desc: "Hierbei handelt es sich um einen Backkurs für Kinder zwischen 5 und 12 Jahren in unserer Erlebnisbackstube in Waltendorf. Bitte wende dich mit dem Hinweis auf die Einlösung der App-Prämie an backkurse@sorgerbrot.at, um einen passenden Termin zu vereinbaren."
+        desc: "Hierbei handelt es sich um einen Backkurs für Kinder zwischen 5 und 12 Jahren in unserer Erlebnisbackstube in Waltendorf. Bitte wende dich mit dem Hinweis auf die Einlösung der App-Prämie an backkurse@sorgerbrot.at."
     },
     { 
         id: 19, 
@@ -221,7 +244,7 @@ function showScreen(screenId) {
     } else {
         if (header) header.style.display = "flex";
         
-        const isRootScreen = ["screen-home", "screen-preorder", "screen-locations"].includes(screenId);
+        const isRootScreen = ["screen-home", "screen-preorder", "screen-locations", "screen-history"].includes(screenId);
         if (isRootScreen) {
             if (menuIcon) menuIcon.style.display = "block";
             if (backIcon) backIcon.style.display = "none";
@@ -252,9 +275,7 @@ function openDrawer() {
     
     if (backdrop) {
         backdrop.style.display = "block";
-        setTimeout(() => {
-            backdrop.style.opacity = "1";
-        }, 10);
+        setTimeout(() => { backdrop.style.opacity = "1"; }, 10);
     }
     if (drawer) drawer.classList.add("open");
 }
@@ -266,9 +287,7 @@ function closeDrawer() {
     if (drawer) drawer.classList.remove("open");
     if (backdrop) {
         backdrop.style.opacity = "0";
-        setTimeout(() => {
-            backdrop.style.display = "none";
-        }, 300);
+        setTimeout(() => { backdrop.style.display = "none"; }, 300);
     }
 }
 
@@ -423,7 +442,22 @@ function updateConfirmConfirmationDetails() {
             if (state.user.points < pointsCost) {
                 showToast("Zu wenig Punkte für diese Menge!");
             } else {
+                // Punkte abziehen
                 state.user.points -= pointsCost;
+                
+                // Verlauf dynamisch befüllen
+                const now = new Date();
+                const dateStr = String(now.getDate()).padStart(2, '0') + "." + 
+                                String(now.getMonth() + 1).padStart(2, '0') + "." + 
+                                now.getFullYear();
+
+                state.pointsHistory.unshift({
+                    date: dateStr,
+                    label: `Prämie eingelöst: ${state.activeReward.name}`,
+                    points: pointsCost,
+                    isDeduction: true
+                });
+
                 updateUI();
                 renderRewardsFeed(); 
                 triggerActiveCouponModal();
@@ -510,34 +544,81 @@ function closeActiveCoupon() {
     showToast("Gutschein erfolgreich entwertet!");
 }
 
-// Alias Funktion für den HTML-Button "Sofort entwerten"
+// Custom iOS Popup mit Kachel-Buttons wie in Screenshot
 function showEntwertenAlert() {
-    // Falls Edge oder In-App-Browser window.confirm blockieren, fangen wir das hier ab
-    setTimeout(() => {
-        const konfirmation = window.confirm("Gutschein einlösen?");
-        
-        if (konfirmation) {
-            closeActiveCoupon();
-        } else {
-            showToast("Vorgang abgebrochen.");
-        }
-    }, 50); // Der minimale Timeout entkoppelt den Browser-Thread vom Timer-Intervall
+    if (document.getElementById("ios-custom-alert")) return;
+
+    const alertHtml = `
+        <div id="ios-custom-alert" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0, 0, 0, 0.15); z-index:99999; display:flex; justify-content:center; align-items:center; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);">
+            <div style="width:290px; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 28px; padding: 24px 16px; text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); border: 1px solid rgba(255, 255, 255, 0.4); animation: iosPopIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                <h3 style="margin: 0 0 20px 0; font-size: 17px; font-weight: 600; color: #2c1d11; letter-spacing: -0.2px;">Gutschein eingelöst?</h3>
+                <div style="display: flex; gap: 12px; justify-content: center;">
+                    <button id="ios-alert-btn-no" style="flex: 1; max-width: 120px; background: #e2e2e2; border: none; padding: 12px 24px; font-size: 16px; color: #000000; font-weight: 500; border-radius: 20px; cursor: pointer; outline: none; transition: background 0.15s;">Nein</button>
+                    <button id="ios-alert-btn-yes" style="flex: 1; max-width: 120px; background: #d0d0d0; border: none; padding: 12px 24px; font-size: 16px; color: #000000; font-weight: 500; border-radius: 20px; cursor: pointer; outline: none; transition: background 0.15s;">Ja</button>
+                </div>
+            </div>
+        </div>
+        <style>
+            @keyframes iosPopIn {
+                from { transform: scale(0.9); opacity: 0; }
+                to { transform: scale(1); opacity: 1; }
+            }
+            #ios-alert-btn-no:active { background: #d5d5d5 !important; }
+            #ios-alert-btn-yes:active { background: #c5c5c5 !important; }
+        </style>
+    `;
+
+    document.body.insertAdjacentHTML('beforeend', alertHtml);
+
+    document.getElementById("ios-alert-btn-no").addEventListener("click", () => {
+        document.getElementById("ios-custom-alert").remove();
+        showToast("Vorgang abgebrochen.");
+    });
+
+    document.getElementById("ios-alert-btn-yes").addEventListener("click", () => {
+        document.getElementById("ios-custom-alert").remove();
+        closeActiveCoupon();
+    });
 }
 
-// Verarbeitet den Klick auf "Ja" oder "Nein"
-function handleIosConfirm(isConfirmed) {
-    const alertModal = document.getElementById("ios-alert-backdrop");
-    if (alertModal) {
-        alertModal.style.display = "none";
-    }
+// Open and Render History Screen
+function openHistoryScreen() {
+    renderHistoryList();
+    showScreen("screen-history");
+}
 
-    if (isConfirmed) {
-        // User hat "Ja" geklickt -> Gutschein schließen und entwerten
-        closeActiveCoupon();
-    } else {
-        // User hat "Nein" geklickt -> Toast anzeigen, Timer läuft weiter
-        showToast("Vorgang abgebrochen.");
-    }
+function renderHistoryList() {
+    const container = document.getElementById("history-list");
+    if (!container) return;
+    
+    container.innerHTML = "";
+    
+    state.pointsHistory.forEach(item => {
+        const row = document.createElement("div");
+        row.style.background = "white";
+        row.style.border = "1px solid var(--border-color, #eee)";
+        row.style.borderRadius = "14px";
+        row.style.padding = "14px 16px";
+        row.style.display = "flex";
+        row.style.justifyContent = "space-between";
+        row.style.alignItems = "center";
+        row.style.boxShadow = "0 2px 6px rgba(0,0,0,0.02)";
+        
+        const prefix = item.isDeduction ? "-" : "+";
+        const color = item.isDeduction ? "#C0392B" : "var(--brand-sage, #27ae60)";
+        const fontWeight = item.isDeduction ? "600" : "700";
+
+        row.innerHTML = `
+            <div style="display: flex; flex-direction: column; gap: 2px;">
+                <span style="font-weight: 600; font-size: 14px; color: var(--brand-brown, #2c1d11);">${item.label}</span>
+                <span style="font-size: 11px; color: var(--text-muted, #888);">${item.date}</span>
+            </div>
+            <span style="font-size: 15px; font-weight: ${fontWeight}; color: ${color};">
+                ${prefix}${item.points} Pkt.
+            </span>
+        `;
+        container.appendChild(row);
+    });
 }
 
 // Receipt Scanner Simulation
@@ -556,6 +637,14 @@ function simulateScan() {
         if (successOverlay) successOverlay.style.display = "flex";
         
         state.user.points += 15;
+        
+        // Gescannten Beleg in Historie werfen
+        const now = new Date();
+        const dateStr = String(now.getDate()).padStart(2, '0') + "." + 
+                        String(now.getMonth() + 1).padStart(2, '0') + "." + 
+                        now.getFullYear();
+        state.pointsHistory.unshift({ date: dateStr, label: "Kassenbon gescannt", points: 15, isDeduction: false });
+
         updateUI();
         renderRewardsFeed();
     }, 1800);
@@ -579,22 +668,16 @@ function closeScanSuccess() {
 // Setup Event Listeners
 function setupEventListeners() {
     const shutter = document.getElementById("scanner-shutter");
-    if (shutter) {
-        shutter.addEventListener("click", simulateScan);
-    }
+    if (shutter) shutter.addEventListener("click", simulateScan);
     
     const locSearch = document.getElementById("location-search");
     if (locSearch) {
-        locSearch.addEventListener("input", (e) => {
-            renderLocations(e.target.value);
-        });
+        locSearch.addEventListener("input", (e) => { renderLocations(e.target.value); });
     }
 
     const shopSearch = document.getElementById("product-search");
     if (shopSearch) {
-        shopSearch.addEventListener("input", (e) => {
-            renderShopProducts(e.target.value);
-        });
+        shopSearch.addEventListener("input", (e) => { renderShopProducts(e.target.value); });
     }
 }
 
@@ -750,7 +833,6 @@ function submitCheckout() {
     if (!orderScreen) return;
     
     const orderId = Math.floor(1000 + Math.random() * 9000);
-    
     orderScreen.querySelector(".order-code-highlight").textContent = `#SOR-${orderId}`;
     
     const checkoutTotal = document.getElementById("checkout-total-price");
@@ -839,9 +921,7 @@ function showToast(message) {
     toast.querySelector("span").textContent = message;
     toast.classList.add("show");
     
-    setTimeout(() => {
-        toast.classList.remove("show");
-    }, 2500);
+    setTimeout(() => { toast.classList.remove("show"); }, 2500);
 }
 
 // Mock Logins

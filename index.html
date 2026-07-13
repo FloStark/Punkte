@@ -81,7 +81,6 @@
                     <i class="far fa-edit"></i>
                     <span>Blog</span>
                 </a>
-
             </nav>
             
             <!-- Main Content Screens Container -->
@@ -92,7 +91,6 @@
                     <img src="assets/splash_cropped.png" alt="Sorger Splash" style="width:100%; height:100%; object-fit:cover; display:block;">
                 </section>
 
-                
                 <!-- 3. HOME SCREEN (TREUECLUB FEED) -->
                 <section id="screen-home" class="app-screen">
                     <!-- User Profile & Points Info -->
@@ -125,7 +123,7 @@
                     <!-- Deine Prämien vertical feed list -->
                     <div class="feed-section-title">Deine Prämien</div>
                     <div class="rewards-feed-list" id="rewards-feed-list">
-                        <!-- Loaded dynamically from app.js (19 items) -->
+                        <!-- Loaded dynamically from app.js -->
                     </div>
                     
                     <!-- So funktioniert's instructions -->
@@ -160,12 +158,12 @@
                     
                     <!-- Bottom action links -->
                     <div class="home-bottom-links">
-                        <a class="verlauf-link" onclick="showToast('Verlauf wird geladen...')">Hier tippen, um den Verlauf zu sehen</a>
+                        <a class="verlauf-link" onclick="openHistoryScreen()" style="cursor:pointer;">Hier tippen, um den Verlauf zu sehen</a>
                         <a class="verfall-link" onclick="showToast('Kein Punkteverfall in naher Zukunft')">Zum Punkteverfall</a>
                     </div>
                 </section>
                 
-                <!-- 4. REWARD DETAIL SCREEN (IMG_0044.PNG) -->
+                <!-- 4. REWARD DETAIL SCREEN -->
                 <section id="screen-reward-detail" class="app-screen">
                     <div class="reward-detail-hero">
                         <img src="" alt="Reward Image">
@@ -205,7 +203,7 @@
                     </div>
                 </section>
                 
-                <!-- 5. REWARD CONFIRM SCREEN (IMG_0045.PNG) -->
+                <!-- 5. REWARD CONFIRM SCREEN -->
                 <section id="screen-reward-confirm" class="app-screen">
                     <h2>Einlösen</h2>
                     
@@ -242,10 +240,8 @@
                             <p>Positioniere den Barcode im Rahmen</p>
                         </div>
                         
-                        <!-- Viewfinder box -->
                         <div class="receipt-outline"></div>
                         
-                        <!-- Simulated Camera stream -->
                         <div class="camera-bg-sim">
                             <div style="color:rgba(255,255,255,0.4); text-align:center; font-size:13px; font-weight:500;">
                                 <i class="fas fa-receipt" style="font-size:40px; display:block; margin-bottom:12px;"></i>
@@ -329,13 +325,24 @@
                         <!-- Loaded dynamically from app.js -->
                     </div>
                 </section>
+
+                <!-- 9. PUNKTEVERLAUF SCREEN -->
+                <section id="screen-history" class="app-screen">
+                    <div class="preorder-search-container" style="padding-bottom: 4px;">
+                        <h2 style="font-size:20px; font-weight:700; margin-bottom:4px; color:var(--brand-brown);">Punkteverlauf</h2>
+                        <p style="font-size:13px; color:var(--text-muted); margin:0;">Deine letzten Aktivitäten im Treueclub</p>
+                    </div>
+                    <div class="history-list" id="history-list" style="padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+                        <!-- Loaded dynamically from app.js -->
+                    </div>
+                </section>
                 
             </main>
             
             <!-- GLOBAL BACKDROP -->
             <div class="modal-backdrop-dark" id="modal-backdrop"></div>
             
-            <!-- TIMER COUNTDOWN MODAL (IMG_0046.PNG) -->
+            <!-- TIMER COUNTDOWN MODAL -->
             <div class="coupon-modal" id="coupon-timer-modal">
                 <h3 class="coupon-title">Gutschein: Brioche Topfentascherl</h3>
                 <span class="qty">Anzahl: 1</span>
@@ -353,20 +360,6 @@
                 
                 <button class="btn-brown-action" onclick="showEntwertenAlert()" style="height:44px; margin-top:8px;">Sofort entwerten</button>
             </div>
-            <!-- iOS STYLE CONFIRM POPUP (Funktioniert in jedem Browser wie Edge & Safari) -->
-<div class="ios-alert-backdrop" id="ios-alert-backdrop">
-    <div class="ios-alert-box">
-        <div class="ios-alert-header">
-            <h3 class="ios-alert-title">Gutschein einlösen?</h3>
-            <p class="ios-alert-message">Möchtest du diesen Gutschein jetzt wirklich entwerten? Dies kann nicht rückgängig gemacht werden.</p>
-        </div>
-        <div class="ios-alert-buttons">
-            <button class="ios-btn-cancel" onclick="handleIosConfirm(false)">Nein</button>
-            <button class="ios-btn-confirm" onclick="handleIosConfirm(true)">Ja</button>
-        </div>
-    </div>
-</div>
-
             
             <!-- BRANCH DETAILS MODAL -->
             <div class="location-details-modal" id="location-details-modal">
@@ -409,14 +402,12 @@
                     <div class="form-group" style="margin-bottom:8px;">
                         <label for="checkout-branch" style="font-size:11px;">Abholfiliale</label>
                         <select id="checkout-branch" style="width:100%; height:40px; border-radius:8px; border:1px solid var(--border-color); padding:0 10px; font-family:inherit; font-size:13px; background-color:white;">
-                            <!-- Populated in app.js -->
                         </select>
                     </div>
                     
                     <div class="form-group" style="margin-bottom:12px;">
                         <label for="checkout-time" style="font-size:11px;">Abholzeit</label>
                         <select id="checkout-time" style="width:100%; height:40px; border-radius:8px; border:1px solid var(--border-color); padding:0 10px; font-family:inherit; font-size:13px; background-color:white;">
-                            <!-- Populated in app.js -->
                         </select>
                     </div>
                     
@@ -448,5 +439,4 @@
     <!-- Link App logic -->
     <script src="app.js"></script>
 </body>
-
 </html>
