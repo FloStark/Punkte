@@ -88,12 +88,8 @@
             <main class="app-main">
                 
                 <!-- 1. SPLASH SCREEN -->
-                <section id="screen-splash" class="app-screen active">
-                    <div class="splash-content">
-                        <img src="assets/logo.png" alt="Sorger Icon">
-                        <h1 style="color:white; font-size:24px; font-weight:700; margin-top:20px;">Bäckerei Sorger</h1>
-                        <div class="loader"></div>
-                    </div>
+                <section id="screen-splash" class="app-screen active" style="padding:0; margin:0; overflow:hidden;">
+                    <img src="assets/splash_cropped.png" alt="Sorger Splash" style="width:100%; height:100%; object-fit:cover; display:block;">
                 </section>
 
                 
@@ -108,7 +104,7 @@
                             </div>
                         </div>
                         <h2>Hallo!</h2>
-                        <div class="points-headline">Du hast <span class="user-points-val">160</span> Treuepunkte!</div>
+                        <div class="points-headline">Du hast <span class="user-points-val">743</span> Treuepunkte!</div>
                     </div>
                     
                     <!-- Scan & Invite buttons -->
@@ -357,19 +353,20 @@
                 
                 <button class="btn-brown-action" onclick="showEntwertenAlert()" style="height:44px; margin-top:8px;">Sofort entwerten</button>
             </div>
-            
-            <!-- iOS Alert Dialog Popup -->
-            <div class="ios-alert-backdrop" id="ios-alert-backdrop">
-                <div class="ios-alert">
-                    <div class="ios-alert-content">
-                        <h4 class="ios-alert-title">Gutschein eingelöst?</h4>
-                    </div>
-                    <div class="ios-alert-buttons">
-                        <button class="ios-alert-btn cancel" onclick="closeIosAlert(false)">Nein</button>
-                        <button class="ios-alert-btn confirm" onclick="closeIosAlert(true)">Ja</button>
-                    </div>
-                </div>
-            </div>
+            <!-- iOS STYLE CONFIRM POPUP (Funktioniert in jedem Browser wie Edge & Safari) -->
+<div class="ios-alert-backdrop" id="ios-alert-backdrop">
+    <div class="ios-alert-box">
+        <div class="ios-alert-header">
+            <h3 class="ios-alert-title">Gutschein einlösen?</h3>
+            <p class="ios-alert-message">Möchtest du diesen Gutschein jetzt wirklich entwerten? Dies kann nicht rückgängig gemacht werden.</p>
+        </div>
+        <div class="ios-alert-buttons">
+            <button class="ios-btn-cancel" onclick="handleIosConfirm(false)">Nein</button>
+            <button class="ios-btn-confirm" onclick="handleIosConfirm(true)">Ja</button>
+        </div>
+    </div>
+</div>
+
             
             <!-- BRANCH DETAILS MODAL -->
             <div class="location-details-modal" id="location-details-modal">
@@ -451,4 +448,5 @@
     <!-- Link App logic -->
     <script src="app.js"></script>
 </body>
+
 </html>

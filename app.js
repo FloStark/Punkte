@@ -2,7 +2,7 @@
 const state = {
     user: {
         name: "Max Mustermann",
-        points: 160, // Start with 160 points as in screenshots
+        points: 743, 
         tier: "Stammgast",
         cardNumber: "2839-4820-1948"
     },
@@ -13,69 +13,78 @@ const state = {
     navigationHistory: []
 };
 
-//// 19 original rewards from the screenshots
+// 19 original rewards from the screenshots
 const rewardsData = [
     { 
         id: 1, 
         name: "-10 % auf ein Bio Steirerwandl", 
         points: 0, 
         image: "assets/reward_1.png",
-        desc: "Erhalte 10% Rabatt auf unser beliebtes Bio Steirerwandl Brot."
+        banner: "assets/reward_banner_1.png",
+        desc: "Beim Kauf von einem Bio Steirerwandl erhältst du 10 % Preisnachlass — keine Punkte erforderlich, exklusiv für App-Mitglieder."
     },
     { 
         id: 2, 
         name: "Semmel", 
         points: 25, 
         image: "assets/reward_2.png",
-        desc: "Eine knusprig frische Kaisersemmel aus steirischem Getreide."
+        banner: "assets/reward_banner_2.png",
+        desc: "Rund oder lang – goldbraun, glänzendes Weizengebäck mit rescher Kruste und leicht malzigem Geschmack"
     },
     { 
         id: 3, 
         name: "Bagel", 
         points: 40, 
         image: "assets/reward_3.png",
-        desc: "Klassischer Bagel nach Sorger Rezept, ideal zum Belegen."
+        banner: "assets/reward_banner_3.png",
+        desc: "Leckerer Bagel nach Sorger Art."
     },
     { 
         id: 4, 
         name: "Kraftweckerl oder Kürbiskernweckerl", 
         points: 40, 
         image: "assets/reward_4.png",
-        desc: "Ein nahrhaftes Weckerl mit wertvollen Saaten oder steirischen Kürbiskernen."
+        banner: "assets/reward_banner_4.png",
+        desc: "Goldbraun gebackenes Weizenkleingebäck, mit Saatenmischung bestreut"
     },
     { 
         id: 5, 
         name: "Sorgerspitz", 
         points: 40, 
         image: "assets/reward_5.png",
-        desc: "Unser traditioneller Sorgerspitz, knusprig und aromatisch."
+        banner: "assets/reward_banner_5.png",
+        desc: "Der Klassiker am österreichischen Weckerl-Himmel. Mit oder ohne Sesam."
     },
     { 
         id: 6, 
         name: "Sorger Kipferl", 
         points: 40, 
         image: "assets/reward_6.png",
-        desc: "Feines, mürbes Kipferl, perfekt zum Frühstück."
+        banner: "assets/reward_banner_6.png",
+        desc: "Goldgelb gebackenes Kipferl mit süßlichem Geschmack"
     },
     { 
         id: 7, 
         name: "Käsestangerl oder Schinken-Käse-Stangerl", 
         points: 50, 
         image: "assets/reward_7.png",
-        desc: "Herzhaft überbackenes Stangerl mit feiner Käse- oder Schinken-Käse-Füllung."
+        banner: "assets/reward_banner_7.png",
+        desc: "Goldbraun gebackenes Feingebäck mit Käse und knackiger Kruste"
     },
     { 
         id: 8, 
         name: "Mini Striezel", 
         points: 50, 
         image: "assets/reward_8.png",
-        desc: "Klassischer Hefestriezel im Miniformat mit Hagelzucker bestreut."
+        banner: "assets/reward_banner_8.png",
+        desc: "Süßer kleiner Striezel."
     },
     { 
         id: 9, 
         name: "Brioche Topfentascherl", 
         points: 70, 
         image: "assets/reward_9.png",
+        banner: "assets/reward_banner_9.png",
         desc: "Ein süßes Briochetascherl gefüllt mit cremigem Topfen."
     },
     { 
@@ -83,70 +92,80 @@ const rewardsData = [
         name: "Heißgetränk nach Wahl (Größe «Normal»)", 
         points: 70, 
         image: "assets/reward_10.png",
-        desc: "Ein Kaffee, Cappuccino oder Tee nach Wahl in Standardgröße."
+        banner: "assets/reward_banner_10.png",
+        desc: "Ein Heißgetränk nach Wahl in der Größe «Normal»"
     },
     { 
         id: 11, 
         name: "Frankowitsch Aufstrich nach Wahl", 
         points: 130, 
         image: "assets/reward_11.png",
-        desc: "Feiner Aufstrich nach Wahl von der Grazer Institution Frankowitsch."
+        banner: "assets/reward_banner_11.png",
+        desc: "Serbischer, Curry, Wurstsalat, Ei oder Thunfisch Aufstrich von Frankowitsch"
     },
     { 
         id: 12, 
         name: "Stück Schnitte, Cake oder Tarte nach Wahl", 
         points: 130, 
         image: "assets/reward_12.png",
-        desc: "Süßer Genuss nach Wahl aus unserer Konditorei-Vitrine."
+        banner: "assets/reward_banner_12.png",
+        desc: "Da ist für jeden Geschmack etwas dabei – ob Frucht-Tiger, Schokoholic oder Creme-Aficionado: ein Stück Schnitte, Cake oder Tarte nach Wahl."
     },
     { 
         id: 13, 
         name: "Bio Max Vollkornbrot", 
         points: 150, 
         image: "assets/reward_13.png",
-        desc: "Unser gehaltvolles biologisches Vollkornbrot für eine bewusste Ernährung."
+        banner: "assets/reward_banner_13.png",
+        desc: "Unser Bio Max kommt zwar ohne Moritz, bringt aber maximalen Vollkorn-Genuss mit."
     },
     { 
         id: 14, 
         name: "Bäcker Müsli 300 g", 
         points: 170, 
         image: "assets/reward_14.png",
-        desc: "Knuspriges, hausgemachtes Müsli in der edlen Blechdose."
+        banner: "assets/reward_banner_14.png",
+        desc: "Hausgemachtes Bäckermüsli mit Zimt"
     },
     { 
         id: 15, 
         name: "Frühstück Morgenstund oder Guten Morgen", 
         points: 250, 
         image: "assets/reward_15.png",
-        desc: "Starte perfekt in den Tag mit unserem Frühstücksangebot."
+        banner: "assets/reward_banner_15.png",
+        desc: "Morgenstund oder Guten Morgen – Frühstück für 1 Person (Symbolbild)."
     },
     { 
         id: 16, 
         name: "Bio Kaffee Bohnen 250 g", 
         points: 275, 
         image: "assets/reward_16.png",
-        desc: "Ganze Bio-Kaffeebohnen aus fairer Röstung für zu Hause."
+        banner: "assets/reward_banner_16.png",
+        desc: "Arabica oder Espresso Blend (250 g) aus unserer Kaffeerösterei"
     },
     { 
         id: 17, 
         name: "Mittagsgericht", 
         points: 300, 
         image: "assets/reward_17.png",
-        desc: "Ein warmes Mittagsgericht nach Wahl in einer unserer Filialen."
+        banner: "assets/reward_banner_17.png",
+        desc: "Mittagsgericht (Tagesgericht ohne Suppe, ohne Salat) nach Wahl. Nur in ausgewählten Filialen gültig."
     },
     { 
         id: 18, 
         name: "Backkurs für sechs Kinder", 
         points: 1000, 
         image: "assets/reward_18.png",
-        desc: "Ein unvergesslicher Backnachmittag für sechs Kinder mit unserem Bäckermeister."
+        banner: "assets/reward_banner_18.png",
+        desc: "Hierbei handelt es sich um einen Backkurs für Kinder zwischen 5 und 12 Jahren in unserer Erlebnisbackstube in Waltendorf. Bitte wende dich mit dem Hinweis auf die Einlösung der App-Prämie an backkurse@sorgerbrot.at, um einen passenden Termin zu vereinbaren."
     },
     { 
         id: 19, 
         name: "Bäckereiführung mit Frühstück für vier Personen", 
         points: 1500, 
         image: "assets/reward_19.png",
-        desc: "Exklusiver Blick hinter die Kulissen unserer Backstube inklusive reichhaltigem Frühstück."
+        banner: "assets/reward_banner_19.png",
+        desc: "Hierbei handelt es sich um eine Führung durch unsere Backstube in Eggenberg sowie ein anschließendes Frühstück in der angrenzenden Filiale. Die Prämie gilt für vier teilnehmende Personen."
     }
 ];
 
@@ -169,7 +188,6 @@ const locationsData = [
 
 // Document Ready Initialization
 document.addEventListener("DOMContentLoaded", () => {
-    // Show splash screen, then go directly to home screen
     showScreen("screen-splash");
     
     setTimeout(() => {
@@ -194,38 +212,35 @@ function showScreen(screenId) {
         state.navigationHistory.push(screenId);
     }
     
-    // Toggle header, back arrow vs menu, backdrop drawer
     const header = document.querySelector(".app-header");
     const menuIcon = document.getElementById("header-menu-icon");
     const backIcon = document.getElementById("header-back-icon");
     
     if (screenId === "screen-splash" || screenId === "screen-login") {
-        header.style.display = "none";
+        if (header) header.style.display = "none";
     } else {
-        header.style.display = "flex";
+        if (header) header.style.display = "flex";
         
-        // Show back arrow on sub-screens, hamburger on main root screens
         const isRootScreen = ["screen-home", "screen-preorder", "screen-locations"].includes(screenId);
         if (isRootScreen) {
-            menuIcon.style.display = "block";
-            backIcon.style.display = "none";
+            if (menuIcon) menuIcon.style.display = "block";
+            if (backIcon) backIcon.style.display = "none";
         } else {
-            menuIcon.style.display = "none";
-            backIcon.style.display = "block";
+            if (menuIcon) menuIcon.style.display = "none";
+            if (backIcon) backIcon.style.display = "block";
         }
     }
 
-    // Scroll main panel back to top
-    document.querySelector(".app-main").scrollTop = 0;
+    const mainPanel = document.querySelector(".app-main");
+    if (mainPanel) mainPanel.scrollTop = 0;
     
-    // Close drawer just in case
     closeDrawer();
 }
 
 function navigateBack() {
     if (state.navigationHistory.length > 1) {
-        state.navigationHistory.pop(); // Remove current
-        const prevScreen = state.navigationHistory.pop(); // Get previous
+        state.navigationHistory.pop(); 
+        const prevScreen = state.navigationHistory.pop(); 
         showScreen(prevScreen);
     }
 }
@@ -235,36 +250,34 @@ function openDrawer() {
     const backdrop = document.getElementById("drawer-backdrop");
     const drawer = document.getElementById("drawer-menu");
     
-    backdrop.style.display = "block";
-    setTimeout(() => {
-        backdrop.style.opacity = "1";
-    }, 10);
-    
-    drawer.classList.add("open");
+    if (backdrop) {
+        backdrop.style.display = "block";
+        setTimeout(() => {
+            backdrop.style.opacity = "1";
+        }, 10);
+    }
+    if (drawer) drawer.classList.add("open");
 }
 
 function closeDrawer() {
     const backdrop = document.getElementById("drawer-backdrop");
     const drawer = document.getElementById("drawer-menu");
     
-    if (!drawer) return;
-    
-    drawer.classList.remove("open");
-    backdrop.style.opacity = "0";
-    
-    setTimeout(() => {
-        backdrop.style.display = "none";
-    }, 300);
+    if (drawer) drawer.classList.remove("open");
+    if (backdrop) {
+        backdrop.style.opacity = "0";
+        setTimeout(() => {
+            backdrop.style.display = "none";
+        }, 300);
+    }
 }
 
 // Refresh UI State
 function updateUI() {
-    // Update user point numbers everywhere
     document.querySelectorAll(".user-points-val").forEach(el => {
         el.textContent = state.user.points;
     });
 
-    // Update cart badge count
     const cartCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
     const cartBadge = document.querySelector("#cart-badge");
     const floatingCart = document.querySelector("#floating-cart-bar");
@@ -286,7 +299,7 @@ function updateUI() {
     }
 }
 
-// Render vertical rewards list (Dashboard feed)
+// Render vertical rewards list
 function renderRewardsFeed() {
     const container = document.getElementById("rewards-feed-list");
     if (!container) return;
@@ -298,18 +311,15 @@ function renderRewardsFeed() {
         const feedItem = document.createElement("div");
         feedItem.className = "reward-feed-item";
         
-        // Progress bar percentage calculation
         let pct = 100;
         let pointsText = `Punkte: ${reward.points}`;
         
         if (reward.points > 0 && !isUnlocked) {
             pct = (state.user.points / reward.points) * 100;
-            // Format numbers like 1.000 or 1.500
             const formattedCost = reward.points >= 1000 ? (reward.points / 1000).toFixed(3) : reward.points;
             pointsText = `Punkte: ${state.user.points}/${formattedCost}`;
         }
         
-        // Render action button if unlocked
         const buttonHTML = isUnlocked 
             ? `<button class="reward-feed-btn" onclick="openRewardDetails(${reward.id}, event)">Einlösen</button>`
             : '';
@@ -332,7 +342,7 @@ function renderRewardsFeed() {
     });
 }
 
-// Open Reward Detail Screen (IMG_0044.PNG)
+// Open Reward Detail Screen
 function openRewardDetails(rewardId, event) {
     if (event) event.stopPropagation();
     
@@ -342,40 +352,42 @@ function openRewardDetails(rewardId, event) {
     state.activeReward = reward;
     
     const detailScreen = document.getElementById("screen-reward-detail");
+    if (!detailScreen) return;
     
-    // Set content
-    detailScreen.querySelector(".reward-detail-hero img").src = reward.image;
+    detailScreen.querySelector(".reward-detail-hero img").src = reward.banner || reward.image;
     detailScreen.querySelector(".reward-detail-title").textContent = reward.name;
     detailScreen.querySelector(".reward-detail-desc").textContent = reward.desc;
     
-    // Prerequisites checks
     const hasPoints = state.user.points >= reward.points;
     const pointsIcon = detailScreen.querySelector("#prereq-points-icon");
     const pointsText = detailScreen.querySelector("#prereq-points-text");
     
     if (hasPoints) {
-        pointsIcon.className = "fas fa-check-circle check-icon";
-        pointsText.textContent = "Voraussetzungen zum Einlösen erfüllt";
+        if (pointsIcon) pointsIcon.className = "fas fa-check-circle check-icon";
+        if (pointsText) pointsText.textContent = "Voraussetzungen zum Einlösen erfüllt";
     } else {
-        pointsIcon.className = "far fa-times-circle check-icon";
-        pointsIcon.style.color = "#C0392B";
-        pointsText.textContent = `Noch ${reward.points - state.user.points} Punkte benötigt`;
+        if (pointsIcon) {
+            pointsIcon.className = "far fa-times-circle check-icon";
+            pointsIcon.style.color = "#C0392B";
+        }
+        if (pointsText) pointsText.textContent = `Noch ${reward.points - state.user.points} Punkte benötigt`;
     }
 
-    // Bind Redeem Button
     const redeemBtn = detailScreen.querySelector("#reward-detail-redeem-btn");
-    redeemBtn.onclick = () => {
-        if (!hasPoints) {
-            showToast(`Nicht genügend Punkte!`);
-        } else {
-            openRewardConfirmation();
-        }
-    };
+    if (redeemBtn) {
+        redeemBtn.onclick = () => {
+            if (!hasPoints) {
+                showToast(`Nicht genügend Punkte!`);
+            } else {
+                openRewardConfirmation();
+            }
+        };
+    }
     
     showScreen("screen-reward-detail");
 }
 
-// Open Reward Confirmation screen (IMG_0045.PNG)
+// Open Reward Confirmation screen
 function openRewardConfirmation() {
     const reward = state.activeReward;
     if (!reward) return;
@@ -383,45 +395,41 @@ function openRewardConfirmation() {
     state.activeRewardQty = 1;
     
     const confirmScreen = document.getElementById("screen-reward-confirm");
+    if (!confirmScreen) return;
     
-    // Set details
     confirmScreen.querySelector(".confirm-item-box img").src = reward.image;
     confirmScreen.querySelector(".confirm-item-box h4").textContent = reward.name;
     confirmScreen.querySelector(".confirm-item-box .pts").textContent = `Punkte: ${reward.points}`;
     
     updateConfirmConfirmationDetails();
-    
     showScreen("screen-reward-confirm");
 }
 
 function updateConfirmConfirmationDetails() {
     const confirmScreen = document.getElementById("screen-reward-confirm");
+    if (!confirmScreen) return;
     const reward = state.activeReward;
     
-    // Update quantity text
     confirmScreen.querySelector("#confirm-qty").textContent = state.activeRewardQty;
     
-    // Calculate remaining points
     const pointsCost = reward.points * state.activeRewardQty;
     const remaining = state.user.points - pointsCost;
     
     confirmScreen.querySelector(".pts-rem").textContent = `Verbleibende Punkte: ${remaining}`;
     
-    // Bind redeem button
     const redeemBtn = confirmScreen.querySelector("#reward-confirm-submit-btn");
-    redeemBtn.onclick = () => {
-        if (state.user.points < pointsCost) {
-            showToast("Zu wenig Punkte für diese Menge!");
-        } else {
-            // Deduct points
-            state.user.points -= pointsCost;
-            updateUI();
-            renderRewardsFeed(); // Refresh Home feed
-            
-            // Show Active Coupon countdown modal (IMG_0046.PNG)
-            triggerActiveCouponModal();
-        }
-    };
+    if (redeemBtn) {
+        redeemBtn.onclick = () => {
+            if (state.user.points < pointsCost) {
+                showToast("Zu wenig Punkte für diese Menge!");
+            } else {
+                state.user.points -= pointsCost;
+                updateUI();
+                renderRewardsFeed(); 
+                triggerActiveCouponModal();
+            }
+        };
+    }
 }
 
 function adjustConfirmQty(delta) {
@@ -430,7 +438,6 @@ function adjustConfirmQty(delta) {
     
     if (nextQty < 1) return;
     
-    // Verify user has enough points for next quantity
     const totalCost = reward.points * nextQty;
     if (totalCost > state.user.points) {
         showToast("Nicht genug Punkte für eine größere Menge!");
@@ -441,19 +448,19 @@ function adjustConfirmQty(delta) {
     updateConfirmConfirmationDetails();
 }
 
-// Show Active Coupon timer Modal (IMG_0046.PNG)
+// Show Active Coupon timer Modal
 function triggerActiveCouponModal() {
     const reward = state.activeReward;
     const qty = state.activeRewardQty;
     
     const modal = document.getElementById("coupon-timer-modal");
     const backdrop = document.getElementById("modal-backdrop");
+    if (!modal) return;
     
     modal.querySelector(".coupon-title").textContent = `Gutschein: ${reward.name}`;
     modal.querySelector(".qty").textContent = `Anzahl: ${qty}`;
     modal.querySelector("img.coupon-img").src = reward.image;
     
-    // Dynamic Timestamp: Format DD.MM.YYYY - HH:MM
     const now = new Date();
     const dateStr = String(now.getDate()).padStart(2, '0') + "." + 
                     String(now.getMonth() + 1).padStart(2, '0') + "." + 
@@ -462,7 +469,6 @@ function triggerActiveCouponModal() {
                     String(now.getMinutes()).padStart(2, '0');
     modal.querySelector(".timestamp").textContent = `${dateStr} - ${timeStr}`;
     
-    // Timer activation: 5 Minutes (05:00)
     let secondsLeft = 5 * 60;
     const timerDisplay = modal.querySelector(".countdown-timer");
     
@@ -472,13 +478,13 @@ function triggerActiveCouponModal() {
         return `${m}:${s}`;
     };
     
-    timerDisplay.textContent = formatTime(secondsLeft);
+    if (timerDisplay) timerDisplay.textContent = formatTime(secondsLeft);
     
     if (state.activeCouponTimer) clearInterval(state.activeCouponTimer);
     
     state.activeCouponTimer = setInterval(() => {
         secondsLeft--;
-        timerDisplay.textContent = formatTime(secondsLeft);
+        if (timerDisplay) timerDisplay.textContent = formatTime(secondsLeft);
         
         if (secondsLeft <= 0) {
             clearInterval(state.activeCouponTimer);
@@ -487,35 +493,68 @@ function triggerActiveCouponModal() {
         }
     }, 1000);
     
-    backdrop.style.display = "block";
+    if (backdrop) backdrop.style.display = "block";
     modal.classList.add("open");
 }
 
 function closeActiveCoupon() {
     if (state.activeCouponTimer) clearInterval(state.activeCouponTimer);
     
-    document.getElementById("coupon-timer-modal").classList.remove("open");
-    document.getElementById("modal-backdrop").style.display = "none";
+    const modal = document.getElementById("coupon-timer-modal");
+    const backdrop = document.getElementById("modal-backdrop");
+    
+    if (modal) modal.classList.remove("open");
+    if (backdrop) backdrop.style.display = "none";
     
     showScreen("screen-home");
     showToast("Gutschein erfolgreich entwertet!");
 }
 
+// Alias Funktion für den HTML-Button "Sofort entwerten"
+function showEntwertenAlert() {
+    // Falls Edge oder In-App-Browser window.confirm blockieren, fangen wir das hier ab
+    setTimeout(() => {
+        const konfirmation = window.confirm("Gutschein einlösen?");
+        
+        if (konfirmation) {
+            closeActiveCoupon();
+        } else {
+            showToast("Vorgang abgebrochen.");
+        }
+    }, 50); // Der minimale Timeout entkoppelt den Browser-Thread vom Timer-Intervall
+}
+
+// Verarbeitet den Klick auf "Ja" oder "Nein"
+function handleIosConfirm(isConfirmed) {
+    const alertModal = document.getElementById("ios-alert-backdrop");
+    if (alertModal) {
+        alertModal.style.display = "none";
+    }
+
+    if (isConfirmed) {
+        // User hat "Ja" geklickt -> Gutschein schließen und entwerten
+        closeActiveCoupon();
+    } else {
+        // User hat "Nein" geklickt -> Toast anzeigen, Timer läuft weiter
+        showToast("Vorgang abgebrochen.");
+    }
+}
+
 // Receipt Scanner Simulation
 function simulateScan() {
-    const outline = document.querySelector(".receipt-outline");
     const header = document.querySelector(".scanner-header");
     const footer = document.querySelector(".scanner-footer");
     
-    header.innerHTML = `<h2>Scanne Kassenbon...</h2><p>Bitte ruhig halten</p>`;
-    footer.style.opacity = "0.3";
-    footer.style.pointerEvents = "none";
+    if (header) header.innerHTML = `<h2>Scanne Kassenbon...</h2><p>Bitte ruhig halten</p>`;
+    if (footer) {
+        footer.style.opacity = "0.3";
+        footer.style.pointerEvents = "none";
+    }
     
     setTimeout(() => {
         const successOverlay = document.getElementById("scan-success-overlay");
-        successOverlay.style.display = "flex";
+        if (successOverlay) successOverlay.style.display = "flex";
         
-        // Add 15 points
         state.user.points += 15;
         updateUI();
         renderRewardsFeed();
@@ -523,27 +562,27 @@ function simulateScan() {
 }
 
 function closeScanSuccess() {
-    document.getElementById("scan-success-overlay").style.display = "none";
+    const successOverlay = document.getElementById("scan-success-overlay");
+    if (successOverlay) successOverlay.style.display = "none";
     
-    // Reset scanner views
     const header = document.querySelector(".scanner-header");
     const footer = document.querySelector(".scanner-footer");
-    header.innerHTML = `<h2>Kassenbon einscannen</h2><p>Positioniere den Barcode im Rahmen</p>`;
-    footer.style.opacity = "1";
-    footer.style.pointerEvents = "auto";
+    if (header) header.innerHTML = `<h2>Kassenbon einscannen</h2><p>Positioniere den Barcode im Rahmen</p>`;
+    if (footer) {
+        footer.style.opacity = "1";
+        footer.style.pointerEvents = "auto";
+    }
     
     showScreen("screen-home");
 }
 
 // Setup Event Listeners
 function setupEventListeners() {
-    // Shutter button in scanner
     const shutter = document.getElementById("scanner-shutter");
     if (shutter) {
         shutter.addEventListener("click", simulateScan);
     }
     
-    // Locations search input
     const locSearch = document.getElementById("location-search");
     if (locSearch) {
         locSearch.addEventListener("input", (e) => {
@@ -551,7 +590,6 @@ function setupEventListeners() {
         });
     }
 
-    // Shop search input
     const shopSearch = document.getElementById("product-search");
     if (shopSearch) {
         shopSearch.addEventListener("input", (e) => {
@@ -624,13 +662,17 @@ function updateCartQty(productId, delta) {
 function showCart() {
     if (state.cart.length === 0) return;
     renderCartModal();
-    document.getElementById("modal-backdrop").style.display = "block";
-    document.getElementById("cart-modal").style.display = "flex";
+    const backdrop = document.getElementById("modal-backdrop");
+    const cartModal = document.getElementById("cart-modal");
+    if (backdrop) backdrop.style.display = "block";
+    if (cartModal) cartModal.style.display = "flex";
 }
 
 function closeCart() {
-    document.getElementById("modal-backdrop").style.display = "none";
-    document.getElementById("cart-modal").style.display = "none";
+    const backdrop = document.getElementById("modal-backdrop");
+    const cartModal = document.getElementById("cart-modal");
+    if (backdrop) backdrop.style.display = "none";
+    if (cartModal) cartModal.style.display = "none";
 }
 
 function renderCartModal() {
@@ -705,13 +747,19 @@ function submitCheckout() {
     closeCart();
     
     const orderScreen = document.getElementById("screen-order-success");
+    if (!orderScreen) return;
+    
     const orderId = Math.floor(1000 + Math.random() * 9000);
     
     orderScreen.querySelector(".order-code-highlight").textContent = `#SOR-${orderId}`;
+    
+    const checkoutTotal = document.getElementById("checkout-total-price");
+    const totalText = checkoutTotal ? checkoutTotal.textContent : "€ 0.00";
+    
     orderScreen.querySelector(".order-summary-details").innerHTML = `
         <div style="margin-bottom:8px;"><strong>Abholort:</strong> ${chosenBranch.name}</div>
         <div style="margin-bottom:8px;"><strong>Abholzeit:</strong> Heute, ca. ${time} Uhr</div>
-        <div style="margin-bottom:8px;"><strong>Betrag:</strong> ${document.getElementById("checkout-total-price").textContent} (Zahlung vor Ort)</div>
+        <div style="margin-bottom:8px;"><strong>Betrag:</strong> ${totalText} (Zahlung vor Ort)</div>
     `;
 
     state.cart = [];
@@ -755,6 +803,7 @@ function renderLocations(filter = "") {
 function showLocationDetails(branch) {
     const modalBackdrop = document.getElementById("modal-backdrop");
     const modal = document.getElementById("location-details-modal");
+    if (!modal) return;
     
     modal.querySelector(".modal-title").textContent = branch.name;
     modal.querySelector(".branch-address").innerHTML = `<i class="fas fa-map-marker-alt" style="color:var(--brand-brown);"></i> ${branch.street}, ${branch.city}`;
@@ -771,13 +820,15 @@ function showLocationDetails(branch) {
         </div>
     `;
 
-    modalBackdrop.style.display = "block";
+    if (modalBackdrop) modalBackdrop.style.display = "block";
     modal.style.display = "flex";
 }
 
 function closeLocationDetails() {
-    document.getElementById("modal-backdrop").style.display = "none";
-    document.getElementById("location-details-modal").style.display = "none";
+    const backdrop = document.getElementById("modal-backdrop");
+    const modal = document.getElementById("location-details-modal");
+    if (backdrop) backdrop.style.display = "none";
+    if (modal) modal.style.display = "none";
 }
 
 // Show Toast Alerts
