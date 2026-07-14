@@ -199,6 +199,9 @@ const locationsData = [
     { id: 4, name: "Sorger Geidorfplatz", street: "Geidorfplatz 2", city: "8010 Graz", phone: "+43 316 384022", hours: "Mo-Fr: 06:00 - 19:00 Uhr, Sa: 06:30 - 13:00 Uhr, So: 07:30 - 12:00 Uhr", distance: "2.1 km" }
 ];
 
+// Global camera stream pointer
+let cameraStream = null;
+
 // Document Ready Initialization
 document.addEventListener("DOMContentLoaded", () => {
     showScreen("screen-splash");
@@ -214,7 +217,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderLocations();
 });
 
-// Navigation Function
+// Navigation Function with Live Camera pipeline
 function showScreen(screenId) {
     const screens = document.querySelectorAll(".app-screen");
     screens.forEach(s => s.classList.remove("active"));
@@ -223,6 +226,12 @@ function showScreen(screenId) {
     if (activeScreen) {
         activeScreen.classList.add("active");
         state.navigationHistory.push(screenId);
+    }
+    
+    if (screenId === "screen-scan") {
+        startCamera();
+    } else {
+        stopCamera();
     }
     
     const header = document.querySelector(".app-header");
@@ -256,6 +265,36 @@ function navigateBack() {
         const prevScreen = state.navigationHistory.pop(); 
         showScreen(prevScreen);
     }
+}
+
+// Request hardware camera stream
+function startCamera() {
+    const video = document.getElementById("scanner-video");
+    if (!video) return;
+
+    const constraints = {
+        video: { facingMode: "environment" },
+        audio: false
+    };
+
+    navigator.mediaDevices.getUserMedia(constraints)
+        .then(stream => {
+            cameraStream = stream;
+            video.srcObject = stream;
+        })
+        .catch(err => {
+            console.error("Kamera-Zugriff verweigert oder Fehler: ", err);
+            showToast("Kamera konnte nicht gestartet werden.");
+        });
+}
+
+function stopCamera() {
+    if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+    }
+    const video = document.getElementById("scanner-video");
+    if (video) video.srcObject = null;
 }
 
 // Drawer Sidebar Controls
@@ -434,7 +473,7 @@ function openRewardDetails(rewardId, event) {
     showScreen("screen-reward-detail");
 }
 
-// Open Reward Confirmation screen (Redesigned matching image_3.png)
+// Open Reward Confirmation screen (Redesigned matching image_3.png & image_4.png)
 function openRewardConfirmation() {
     const reward = state.activeReward;
     if (!reward) return;
@@ -444,6 +483,8 @@ function openRewardConfirmation() {
     const confirmScreen = document.getElementById("screen-reward-confirm");
     if (!confirmScreen) return;
     
+    const pointsLabelText = reward.points === 0 ? "Ohne Punkte einlösbar" : `Punkte: ${reward.points}`;
+    
     confirmScreen.innerHTML = `
         <h2 style="font-size: 22px; font-weight: 700; color: #2c1d11; margin: 10px 0 24px 0; text-align: left; padding: 0 24px;">Einlösen</h2>
         
@@ -452,15 +493,16 @@ function openRewardConfirmation() {
                 <img src="${reward.image}" alt="${reward.name}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 4px;">
                 <div class="confirm-item-info" style="display: flex; flex-direction: column; text-align: left; gap: 4px;">
                     <h4 id="confirm-reward-name" style="margin: 0; font-size: 16px; font-weight: 700; color: #2c1d11;">${reward.name}</h4>
-                    <span class="pts" style="font-size: 14px; color: #2c1d11;">Punkte: ${reward.points}</span>
-                    <span class="pts-rem" style="font-size: 14px; color: #2c1d11;">Verbleibende Punkte: ${state.user.points - reward.points}</span>
+                    <span class="pts" style="font-size: 14px; color: #2c1d11;">${pointsLabelText}</span>
+                    <span class="pts-rem" style="font-size: 14px; color: #2c1d11;">Verbleibende Punkte: ${state.user.points}</span>
                 </div>
             </div>
             
-            <div class="qty-selector-row" style="display: flex; align-items: center; justify-content: center; gap: 30px; margin-bottom: 30px; font-size: 20px; color: #2c1d11;">
-                <i class="fas fa-minus" onclick="adjustConfirmQty(-1)" style="cursor: pointer; font-size: 16px;"></i>
-                <span id="confirm-qty" style="font-weight: 500; min-width: 20px; text-align: center;">1</span>
-                <i class="fas fa-plus" onclick="adjustConfirmQty(1)" style="cursor: pointer; font-size: 16px;"></i>
+            <!-- Pure Text symbols without border circles -->
+            <div class="qty-selector-row" style="display: flex; align-items: center; justify-content: center; gap: 36px; margin-bottom: 30px; font-size: 22px; color: #2c1d11;">
+                <span onclick="adjustConfirmQty(-1)" style="cursor: pointer; font-weight: 400; user-select: none; padding: 4px 12px;">–</span>
+                <span id="confirm-qty" style="font-weight: 500; min-width: 20px; text-align: center; user-select: none;">1</span>
+                <span onclick="adjustConfirmQty(1)" style="cursor: pointer; font-weight: 400; user-select: none; padding: 4px 12px;">+</span>
             </div>
             
             <p class="confirm-warning-text" style="font-size: 14px; color: #2c1d11; line-height: 1.45; text-align: left; margin: 0 0 24px 0; font-weight: 400;">
@@ -500,7 +542,6 @@ function updateConfirmConfirmationDetails() {
             } else {
                 state.user.points -= pointsCost;
                 
-                // Punkteverlauf bebefüllen
                 const now = new Date();
                 const dateStr = String(now.getDate()).padStart(2, '0') + "." + 
                                 String(now.getMonth() + 1).padStart(2, '0') + "." + 
@@ -519,7 +560,7 @@ function updateConfirmConfirmationDetails() {
                 updateUI();
                 renderRewardsFeed(); 
                 
-                // FEHLER BEHOBEN: Springt jetzt DIREKT zum Timer, ohne vorher abzufragen!
+                // Fixed Pipeline pathing: Directly view countdown sheet
                 triggerActiveCouponModal(); 
             }
         };
@@ -604,7 +645,7 @@ function closeActiveCoupon() {
     showToast("Gutschein erfolgreich entwertet!");
 }
 
-// Custom iOS Popup (Fixed double alert flow issue)
+// Custom iOS Popup spec sheet
 function showEntwertenAlert() {
     if (document.getElementById("ios-custom-alert")) return;
 
@@ -638,9 +679,8 @@ function showEntwertenAlert() {
     document.getElementById("ios-alert-btn-yes").addEventListener("click", () => {
         document.getElementById("ios-custom-alert").remove();
         
-        // Correct navigation flow depending on current active view context
         const timerModal = document.getElementById("coupon-timer-modal");
-        if (timerModal && timerModal.classList.contains("open")) {
+        if (timerModal && modal.classList.contains("open")) {
             closeActiveCoupon();
         } else {
             triggerActiveCouponModal();
@@ -648,7 +688,7 @@ function showEntwertenAlert() {
     });
 }
 
-// Open and Render History Screen (Matching image.png plain list design)
+// Open and Render History Screen
 function openHistoryScreen() {
     renderHistoryList();
     showScreen("screen-history");
@@ -688,18 +728,17 @@ function renderHistoryList() {
     });
 }
 
-// Receipt Scanner Simulation
+// Receipt Scanner via hardware layer access
 function simulateScan() {
-    const header = document.querySelector(".scanner-header");
-    const footer = document.querySelector(".scanner-footer");
-    
-    if (header) header.innerHTML = `<h2>Scanne Kassenbon...</h2><p>Bitte ruhig halten</p>`;
-    if (footer) {
-        footer.style.opacity = "0.3";
-        footer.style.pointerEvents = "none";
+    const shutter = document.getElementById("scanner-shutter");
+    if (shutter) {
+        shutter.style.opacity = "0.3";
+        shutter.style.pointerEvents = "none";
     }
     
     setTimeout(() => {
+        stopCamera();
+
         const successOverlay = document.getElementById("scan-success-overlay");
         if (successOverlay) successOverlay.style.display = "flex";
         
@@ -715,19 +754,17 @@ function simulateScan() {
 
         updateUI();
         renderRewardsFeed();
-    }, 1800);
+    }, 1000);
 }
 
 function closeScanSuccess() {
     const successOverlay = document.getElementById("scan-success-overlay");
     if (successOverlay) successOverlay.style.display = "none";
     
-    const header = document.querySelector(".scanner-header");
-    const footer = document.querySelector(".scanner-footer");
-    if (header) header.innerHTML = `<h2>Kassenbon einscannen</h2><p>Positioniere den Barcode im Rahmen</p>`;
-    if (footer) {
-        footer.style.opacity = "1";
-        footer.style.pointerEvents = "auto";
+    const shutter = document.getElementById("scanner-shutter");
+    if (shutter) {
+        shutter.style.opacity = "1";
+        shutter.style.pointerEvents = "auto";
     }
     
     showScreen("screen-home");
@@ -810,7 +847,6 @@ function updateCartQty(productId, delta) {
     renderCartModal();
 }
 
-// Show/Hide Cart Logic
 function showCart() {
     if (state.cart.length === 0) return;
     renderCartModal();
@@ -820,7 +856,6 @@ function showCart() {
     if (cartModal) cartModal.style.display = "flex";
 }
 
-// Fixed function pathing
 function closeCart() {
     const backdrop = document.getElementById("modal-backdrop");
     const cartModal = document.getElementById("cart-modal");
