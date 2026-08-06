@@ -1,7 +1,7 @@
 // Bäckerei Sorger Clickdummy Application State
 const state = {
     user: {
-        name: "Max Mustermann",
+        name: "Florian Stark",
         points: 743, 
         tier: "Stammgast",
         cardNumber: "2839-4820-1948"
@@ -30,11 +30,11 @@ const state = {
 const rewardsData = [
     { 
         id: 1, 
-        name: "-10 % auf ein Bio Steirerwandl", 
+        name: "-10 % auf ein Bio Olivenbrot", 
         points: 0, 
         image: "assets/reward_1.png",
         banner: "assets/reward_banner_1.png",
-        desc: "Beim Kauf von einem Bio Steirerwandl erhältst du 10 % Preisnachlass — keine Punkte erforderlich, exklusiv für App-Mitglieder."
+        desc: "Beim Kauf von einem Bio Olivenbrot erhältst du 10 % Preisnachlass — keine Punkte erforderlich, exklusiv für App-Mitglieder."
     },
     { 
         id: 2, 
@@ -139,6 +139,14 @@ const rewardsData = [
         image: "assets/reward_14.png",
         banner: "assets/reward_banner_14.png",
         desc: "Hausgemachtes Bäckermüsli mit Zimt"
+    },
+    { 
+        id: 20, 
+        name: "Mehrweg-Tragetasche", 
+        points: 170, 
+        image: "assets/reward_20.png",
+        banner: "assets/reward_20.png",
+        desc: "Mehrweg-Tragetasche für Gebäck, Sauerteigbrot und vieles mehr. Illustration: Daniel Triendl"
     },
     { 
         id: 15, 
