@@ -158,11 +158,11 @@ const rewardsData = [
     },
     { 
         id: 16, 
-        name: "Bio Kaffee Bohnen 250 g", 
-        points: 275, 
+        name: "Bio Kaffeebohnen 500 g",
+        points: 500,
         image: "assets/reward_16.png",
         banner: "assets/reward_banner_16.png",
-        desc: "Arabica oder Espresso Blend (250 g) aus unserer Kaffeerösterei"
+        desc: "Eine Packung Bio Kafeebohnen Arabica oder Espresso Blend (500 g) aus unserer Kaffeerösterei Paul & Bohne"
     },
     { 
         id: 17, 
