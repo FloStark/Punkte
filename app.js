@@ -157,20 +157,20 @@ const rewardsData = [
         desc: "Morgenstund oder Guten Morgen – Frühstück für 1 Person (Symbolbild)."
     },
     { 
-        id: 16, 
-        name: "Bio Kaffeebohnen 500 g",
-        points: 500,
-        image: "assets/reward_16.png",
-        banner: "assets/reward_banner_16.png",
-        desc: "Eine Packung Bio Kafeebohnen Arabica oder Espresso Blend (500 g) aus unserer Kaffeerösterei Paul & Bohne"
-    },
-    { 
         id: 17, 
         name: "Mittagsgericht", 
         points: 300, 
         image: "assets/reward_17.png",
         banner: "assets/reward_banner_17.png",
         desc: "Mittagsgericht (Tagesgericht ohne Suppe, ohne Salat) nach Wahl. Nur in ausgewählten Filialen gültig."
+    },
+    {
+        id: 16,
+        name: "Bio Kaffeebohnen 500 g",
+        points: 500,
+        image: "assets/reward_16.png",
+        banner: "assets/reward_banner_16.png",
+        desc: "Eine Packung Bio Kafeebohnen Arabica oder Espresso Blend (500 g) aus unserer Kaffeerösterei Paul & Bohne"
     },
     { 
         id: 18, 
